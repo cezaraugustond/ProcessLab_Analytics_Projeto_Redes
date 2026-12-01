@@ -143,9 +143,7 @@ Em conformidade com a segmentação definida no Projeto Lógico (`DMZ - 172.16.3
 
 * **Papel na Arquitetura:** Coleta métricas em tempo real de uso de CPU, memória RAM, I/O de disco e latência de rede dos servidores `Servidor - Superset` e `Servidor - Database(PostgreSQL)`, além de monitorar a disponibilidade dos serviços HTTP/HTTPS e do banco PostgreSQL, emitindo alertas preventivos para a `VLAN 99 (Gerência)`.
 
-#### Fluxo de Operação por Perfil de Uso
-
-##### Abordagem para o Grupo de Pesquisa
+#### Abordagem para o Grupo de Pesquisa
 
 1. **Ingestão de Dados:** Os pesquisadores executam simulações de malhas de controle e processos químicos nas bancadas (`VLAN 10`) e enviam os resultados via scripts Python/SQL diretamente para o **PostgreSQL** (`172.16.31.11:5432`).
 
