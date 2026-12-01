@@ -57,11 +57,11 @@ A política de segurança adota o princípio do **menor privilégio** (*Default 
 | **09** | `Internet / WAN` | `DMZ` (`172.16.31.11` - Database) | `Qualquer (Any)` | Todos | **BLOQUEAR** | Bloqueia qualquer exposição direta do banco de dados de engenharia química à rede externa. | 
 | **10** | `Qualquer (Any)` | `Qualquer (Any)` | `Qualquer (Any)` | Regra Implícita | **BLOQUEAR** | Descarta qualquer tráfego não previsto nas regras anteriores (*Implicit Deny All*). | 
 
-# 3. Arquitetura do Serviço de Software Livre (Ecossistema Open Source)
+## 4. Arquitetura do Serviço de Software Livre (Ecossistema Open Source)
 
 Em conformidade com a segmentação definida no Projeto Lógico (`DMZ - 172.16.31.0/28`), a pilha tecnológica foi distribuída em **dois servidores dedicados** para evitar contenção de recursos computacionais (CPU/RAM) entre o processamento analítico e o armazenamento de séries temporais.
 
-## Visão Geral dos Servidores e Pilha Tecnológica
+### 4.1 Visão Geral dos Servidores e Pilha Tecnológica
 
 ```
 [ Clientes / Pesquisadores ] 
@@ -93,15 +93,15 @@ Em conformidade com a segmentação definida no Projeto Lógico (`DMZ - 172.16.3
 
 ```
 
-## Detalhamento dos Componentes do Ecossistema
+### 4.2 Detalhamento dos Componentes do Ecossistema
 
-### Sistema Operacional Base
+#### Sistema Operacional Base
 
 * **Software:** **Ubuntu Server 24.04 LTS** (Licença GPL/Open Source).
 
 * **Papel na Arquitetura:** Fornece a base estável, segura e de longo suporte (5 anos) para ambos os servidores. Inclui firewall local (`UFW`) como camada adicional de defesa e gerenciamento via `OpenSSH`.
 
-### Camada de Borda Web e Proxy Reverso
+#### Camada de Borda Web e Proxy Reverso
 
 * **Software:** **Nginx** (Licença BSD 2-Clause).
 
@@ -109,13 +109,13 @@ Em conformidade com a segmentação definida no Projeto Lógico (`DMZ - 172.16.3
 
 * **Benefícios Técnicos:** Realiza a terminação criptográfica **TLS/SSL**, compressão Gzip de ativos estáticos (React) e controle de taxa de requisições (*Rate Limiting*), protegendo a aplicação contra sobrecarga.
 
-### Virtualização em Contêineres
+#### Virtualização em Contêineres
 
 * **Software:** **Docker Engine** e **Docker Compose** (Licença Apache 2.0).
 
 * **Papel na Arquitetura:** Isola os microsserviços da aplicação web em contêineres leves e reproduzíveis, garantindo que atualizações de bibliotecas Python do Superset não afetem o sistema operacional hospedeiro.
 
-### Plataforma de BI e Visualização de Dados (Aplicação Principal)
+#### Plataforma de BI e Visualização de Dados (Aplicação Principal)
 
 * **Software:** **Superset** (Licença Apache 2.0).
 
@@ -127,7 +127,7 @@ Em conformidade com a segmentação definida no Projeto Lógico (`DMZ - 172.16.3
 
   * **Processamento Assíncrono (Celery Workers):** Executa consultas analíticas pesadas em segundo plano — essencial quando pesquisadores cruzam milhões de registros de simulações dinâmicas de reatores químicos.
 
-### Sistema Gerenciador de Banco de Dados (SGBD)
+#### Sistema Gerenciador de Banco de Dados (SGBD)
 
 * **Software:** **PostgreSQL 16** com suporte à extensão **TimescaleDB** (Licença PostgreSQL / Apache 2.0).
 
@@ -137,15 +137,15 @@ Em conformidade com a segmentação definida no Projeto Lógico (`DMZ - 172.16.3
 
   2. Armazenar os dados experimentais e simulados do laboratório (variáveis de processo como temperatura, pressão, vazão, pH e composição química indexadas por tempo).
 
-### Monitoramento e Observabilidade da Infraestrutura
+#### Monitoramento e Observabilidade da Infraestrutura
 
 * **Softwares:** **Prometheus** + **Node Exporter** + **Grafana** (ou **Zabbix Agent**).
 
 * **Papel na Arquitetura:** Coleta métricas em tempo real de uso de CPU, memória RAM, I/O de disco e latência de rede dos servidores `Servidor - Superset` e `Servidor - Database(PostgreSQL)`, além de monitorar a disponibilidade dos serviços HTTP/HTTPS e do banco PostgreSQL, emitindo alertas preventivos para a `VLAN 99 (Gerência)`.
 
-## Fluxo de Operação por Perfil de Uso
+#### Fluxo de Operação por Perfil de Uso
 
-### Abordagem para o Grupo de Pesquisa (Engenharia Química)
+##### Abordagem para o Grupo de Pesquisa
 
 1. **Ingestão de Dados:** Os pesquisadores executam simulações de malhas de controle e processos químicos nas bancadas (`VLAN 10`) e enviam os resultados via scripts Python/SQL diretamente para o **PostgreSQL** (`172.16.31.11:5432`).
 
