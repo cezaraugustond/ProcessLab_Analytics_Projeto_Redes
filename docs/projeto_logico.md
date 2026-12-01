@@ -6,7 +6,7 @@ Este documento apresenta o projeto lógico da infraestrutura de rede, traduzindo
 
 A topologia lógica a seguir ilustra o fluxo completo de dados desde a entrada da conectividade externa (**Internet / WAN** ), passando pelo núcleo (core) e pela distribuição do prédio, até a camada de acesso no rack do laboratório e suas respectivas **VLANs** de segmentação.
 
- ![Topologia Lógica](imagens\projeto_logico.png)
+ ![Topologia Lógica](imagens/projeto_logico.png)
 
 A arquitetura organiza-se nas seguintes camadas hierárquicas:
 
