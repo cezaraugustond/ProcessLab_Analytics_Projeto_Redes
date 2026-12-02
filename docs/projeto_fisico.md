@@ -1,6 +1,6 @@
 # Projeto Físico (Physical Design Document)
 
-Este documento detalha a implementação física, a infraestrutura civil e o cabeamento estruturado do **Laboratório de Informática CT12**. Em conformidade com o edital e as adequações arquitetônicas definidas no Projeto Lógico, são apresentados: a **Planta Baixa de Infraestrutura e Lançamento de Cabos**, o **Layout e Diagrama de Ocupação do Rack (24U)**, o **Dimensionamento e Metragem de Cabos Cat6** e o **Plano de Identificação e Certificação de Cabos**.
+Este documento detalha a implementação física, a infraestrutura civil e o cabeamento estruturado do **Laboratório de Informática CT12**. Em conformidade com o edital e as adequações arquitetônicas definidas no Projeto Lógico, são apresentados: a **Planta Baixa de Infraestrutura e Lançamento de Cabos** (simulada no *Omada Design Hub*), o **Layout e Diagrama de Ocupação do Rack (24U)**, o **Dimensionamento e Metragem de Cabos Cat6** e o **Plano de Identificação e Certificação de Cabos**.
 
 ## 1. Planta Baixa de Infraestrutura e Lançamento de Cabos
 
@@ -83,7 +83,7 @@ Para o cabeamento horizontal baseado em cabo **U/UTP Categoria 6 (4 pares, 23 AW
 * **Enlace Permanente (*Permanent Link*):** Máximo de **$90,0\text{ m}$** (trecho rígido entre o Patch Panel no rack e a tomada RJ-45 na bancada).
 * **Canal Completo (*Channel*):** Máximo de **$100,0\text{ m}$** (somando até $10,0\text{ m}$ de *patch cords* flexíveis nas extremidades).
 
-Considerando as dimensões reais do Laboratório CT12 ($7,26\text{ m} \times 10,06\text{ m}$), o ponto mais distante da sala (ponto `1201`, localizado na mesa do professor no canto inferior esquerdo) percorre aproximadamente **$22,0\text{ m}$** até o rack no canto superior direito — operando a menos de $25\%$ do limite normativo de $90,0\text{ m}$.
+Considerando as dimensões reais do Laboratório ($7,26\text{ m} \times 10,06\text{ m}$), o ponto mais distante da sala (ponto `1201`, localizado na mesa do professor no canto inferior esquerdo) percorre aproximadamente **$22,0\text{ m}$** até o rack no canto superior direito — operando a menos de $25\%$ do limite normativo de $90,0\text{ m}$.
 
 ### 3.2. Memória de Cálculo da Metragem Total
 
@@ -128,7 +128,7 @@ Todo o cabeamento metálico Cat6 U/UTP e enlaces ópticos seguem a norma **ANSI/
 | **`1237` a `1248`** | `CT12-PP02-P13` a `P24` | Bancada Parede Leste (12 pontos) | Patch Panel 02 (Portas 13–24) | `SW-LAB-02` (`Gi1/0/13`–`24`) | `VLAN 10` (`USUARIOS`) |
 | **`WF01`** | `CT12-PP03-P01` | Teto - Access Point | Patch Panel 03 (Porta 01) | `SW-LAB-01` (`Gi1/0/48` PoE) | `VLAN 40` (`WIFI`) |
 | **`GER-01`** | `CT12-PP03-P02` | Ponto Estação Admin (`PC-Admin`) | Patch Panel 03 (Porta 02) | `SW-LAB-02` (`Gi1/0/46`) | `VLAN 99` (`GERENCIA`) |
-| **`FW-WAN`** | `CT12-PP03-P03` | Interface Outside Firewall ASA | Patch Panel 03 (Porta 03) | `SW-LAB-02` (`Gi1/0/47`) | `VLAN 30` (`FIREWALL`) |
+| **`FW-WAN`** | `CT12-PP03-P03` | Interface Outside Firewall | Patch Panel 03 (Porta 03) | `SW-LAB-02` (`Gi1/0/47`) | `VLAN 30` (`FIREWALL`) |
 | **`BB-DIST-15M`** | `CT12-PP03-P23/24` | Entreforro (Link 15m Rede Central) | Patch Panel 03 (Portas 23–24) | `SW-LAB-01/02` (`Gi1/1/1` Trunk) | `Trunk` (Todas VLANs) |
 
 ### 4.2. Relatório de Testes e Certificação de Cabeamento (Norma ANSI/TIA-568.2-D)

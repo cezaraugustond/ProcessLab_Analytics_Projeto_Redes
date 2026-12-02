@@ -28,7 +28,7 @@ Em conformidade com a Lei nº 14.133/2021, todos os valores unitários foram bal
 
 * **Referência de Preços Públicos (PNCP):** Todos os valores unitários foram extraídos de Atas de Registro de Preços (ARP) vigentes e homologadas no **Portal Nacional de Contratações Públicas (`https://pncp.gov.br/`)**, assegurando conformidade orçamentária e viabilidade de adesão para instituições públicas de ensino superior.
 * **Estações de Trabalho e Audiovisual:** O levantamento inclui integralmente os **48 conjuntos completos** (47 estações para as bancadas de pesquisa/ensino + 01 estação para a mesa do professor, compostos por gabinete desktop, monitor, teclado e mouse) e o **01 projetor multimídia** com suporte de teto previstos no projeto arquitetônico do Laboratório CT12.
-* **Custo Zero de Licenciamento de Software:** Todo o ecossistema de software das estações e dos servidores — incluindo o sistema operacional (**Linux Ubuntu/Debian Server**), virtualização (**Docker**), proxy reverso (**Nginx**), banco de dados (**PostgreSQL/TimescaleDB**), monitoramento (**Zabbix/Prometheus**) e plataforma de visualização analítica (**Apache Superset**) — possui custo de licenciamento igual a **R$ 0,00**, por ser baseado integralmente em **Software Livre (Open Source)**.
+* **Custo Zero de Licenciamento de Software:** Todo o ecossistema de software das estações e dos servidores — incluindo o sistema operacional (**Linux Ubuntu/Debian Server**), virtualização (**Docker**), proxy reverso (**Nginx**), banco de dados (**PostgreSQL**), monitoramento (**Zabbix/Prometheus**) e plataforma de visualização analítica (**Superset**) — possui custo de licenciamento igual a **R$ 0,00**, por ser baseado integralmente em **Software Livre (Open Source)**.
 
 ## Lista do Omada
 

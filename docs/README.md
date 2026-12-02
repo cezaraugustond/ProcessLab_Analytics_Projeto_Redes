@@ -5,7 +5,7 @@ Este repositório reúne a documentação técnica executiva elaborada para a im
 ## Estrutura da Documentação
 
 ### [1. Projeto Lógico](./projeto_logico.md)
-Apresenta a arquitetura lógica da rede estruturada no modelo hierárquico de três camadas, detalhando a topologia de interconexão, o plano de endereçamento IPv4, a segmentação por **VLANs** (Usuários, Servidores, Firewall/DMZ, Wi-Fi e Gerência), as políticas de segurança e controle de acesso (**ACLs** com Firewall dedicado), além da pilha de **Software Livre (Open Source)** baseada em Linux e **Superset**.
+Apresenta a arquitetura lógica da rede estruturada no modelo hierárquico de três camadas (simulada no *Cisco Packet Tracer*), detalhando a topologia de interconexão, o plano de endereçamento IPv4, a segmentação por **VLANs** (Usuários, Servidores, Firewall/DMZ, Wi-Fi e Gerência), as políticas de segurança e controle de acesso (**ACLs** com Firewall dedicado), além da pilha de **Software Livre (Open Source)** baseada em Linux, PostgreSQL e **Superset**.
 
 ### [2. Projeto Físico](./projeto_fisico.md)
 Mapeia a implementação física e o cabeamento estruturado da sala (`72,49 m²`), contemplando a planta baixa de infraestrutura e lançamento de cabos (simulada no *Omada Design Hub*), o diagrama de ocupação vertical do **Rack Fechado de Parede de 24U**, o memorial de cálculo da metragem de cabos **Cat6 U/UTP** (`750 m` / 3 caixas) e o plano de identificação e certificação em campo conforme as normas **ANSI/TIA-568** e **ANSI/TIA-606**.
