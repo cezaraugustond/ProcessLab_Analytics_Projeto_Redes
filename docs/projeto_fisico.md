@@ -6,8 +6,8 @@ Este documento detalha a implementação física, a infraestrutura civil e o cab
 
 O ambiente físico possui dimensões internas de **7,26 m × 10,06 m** (área total de **72,49 m²**), pé-direito com forro modular mineral a **2,90 m** e piso em granilite. O projeto executivo contempla a remoção completa das antigas canaletas aparentes e instalações elétricas obsoletas, substituindo-as por infraestrutura embutida e integrada ao mobiliário.
 
-![Planta Baixa](./imagens/topologia_fisico1.png)
-*[Planta Baixa] (./imagens/topologia_fisico1.png)*
+![Planta Baixa](./imagens/topologia_fisico1.png)  
+*[Planta Baixa](./imagens/topologia_fisico1.png)*
 
 ### 1.1. Caminhamento Físico e Infraestrutura Civil
 
@@ -21,10 +21,10 @@ A partir do **Rack Fechado de Parede (24U)**, instalado no canto superior direit
 
 4. **Backbone (15 metros) e Ponto Wi-Fi (`WF01`):** Caminham sobre o forro modular mineral. O link de *backbone* de 15 metros (Fibra Óptica / Cat6) interliga o rack da sala à Camada de Distribuição do prédio, enquanto o ponto dedicado **`WF01`** alimenta via PoE o Access Point fixado no teto para cobertura integral dos 72,49 m².  
 
-![Planta Baixa e Traçado de Cabeamento](./imagens/topologia_fisico2.png)
-*[Planta Baixa e Traçado de Cabeamento] (./imagens/topologia_fisico2.png)*
+![Planta Baixa e Traçado de Cabeamento](./imagens/topologia_fisico2.png)  
+*[Planta Baixa e Traçado de Cabeamento](./imagens/topologia_fisico2.png)*
 
-![Mapa de Calor e Cobertura Wi-Fi (5 GHz)](./imagens/topologia_fisico3.png)
+![Mapa de Calor e Cobertura Wi-Fi (5 GHz)](./imagens/topologia_fisico3.png)  
 *[Mapa de Calor e Cobertura Wi-Fi (5 GHz)](./imagens/topologia_fisico3.png)*
 
 ## 2. Layout e Diagrama de Ocupação do Rack (24U)
