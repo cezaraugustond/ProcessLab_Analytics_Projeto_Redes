@@ -29,7 +29,7 @@ A partir do **Rack Fechado de Parede (24U)**, instalado no canto superior direit
 
 ## 2. Layout e Diagrama de Ocupação do Rack (24U)
 
-O rack fechado de parede padrão **19" com 24Us de altura** foi dimensionado para acomodar os três Patch Panels necessários ao mapeamento completo dos pontos, os acessórios de organização e alimentação previstos no edital, além dos ativos críticos definidos no Projeto Lógico (**2 Switches de 48 portas**, **Firewall dedicado**, **2 Servidores locais** para o ecossistema Apache Superset/PostgreSQL e **No-Break**).
+O rack fechado de parede padrão **19" com 24Us de altura** foi dimensionado para acomodar os três Patch Panels necessários ao mapeamento completo dos pontos, os acessórios de organização e alimentação previstos no edital, além dos ativos críticos definidos no Projeto Lógico (**2 Switches de 48 portas**, **Firewall dedicado**, **2 Servidores locais** para o ecossistema Superset e PostgreSQL e **No-Break**).
 
 ```text
 ======================================================================
@@ -37,7 +37,7 @@ O rack fechado de parede padrão **19" com 24Us de altura** foi dimensionado par
 ======================================================================
 [U24] [====================== PAINEL DE VENTILAÇÃO ======================]
 [U23] [================== CALHA DE TOMADAS (PDU) 8T =====================]
-[U22] [================== FIREWALL DEDICADO (ASA 5506-X) ================]
+[U22] [============================ FIREWALL ============================]
 [U21] [----------------- GUIA DE CABO HORIZONTAL 1U ---------------------]
 [U20] [============= PATCH PANEL 01 (PONTOS 1201 A 1224) ===============]
 [U19] [----------------- GUIA DE CABO HORIZONTAL 1U ---------------------]
@@ -49,7 +49,7 @@ O rack fechado de parede padrão **19" com 24Us de altura** foi dimensionado par
 [U13] [========== PATCH PANEL 03 (WF01 / GERÊNCIA / UPLINKS) ===========]
 [U12] [======================= PAINEL DE FECHAMENTO =====================]
 [U11] [======================= BANDEJA FIXA DE TI =======================]
-[U10] [================== SERVIDOR 01: APACHE SUPERSET (1U) =============]
+[U10] [==================== SERVIDOR 01: SUPERSET (1U) ==================]
 [U09] [======================= PAINEL DE FECHAMENTO =====================]
 [U08] [================== SERVIDOR 02: BANCO DE DADOS (1U) ==============]
 [U07] [======================= ESPAÇO VAGO / RESERVA ====================]
@@ -70,7 +70,7 @@ O rack fechado de parede padrão **19" com 24Us de altura** foi dimensionado par
 
 * **Ergonomia e Manutenção de Patch Cords:** Cada Patch Panel de 24 portas (`U20` e `U16`) está separado do seu respectivo Switch de 48 portas (`U18` e `U14`) por exatamente 1U de **Guia de Cabo Horizontal**, permitindo o uso de *patch cords* Cat6 curtos (0,50 m) sem obstrução frontal.
 
-* **Isolamento Térmico dos Servidores:** Os servidores `SRV-SUPERSET` (`U10`) e `SRV-DATABASE` (`U08`) são separados por um painel ventilado (`U09`) e contam com 3Us livres (`U05` a `U07`) abaixo deles para facilitar a circulação de ar frio em direção ao painel de exaustão no topo (`U24`).
+* **Isolamento Térmico dos Servidores:** Os servidores `Servidor - Superset` (`U10`) e `Servidor - Database` (`U08`) são separados por um painel ventilado (`U09`) e contam com 3Us livres (`U05` a `U07`) abaixo deles para facilitar a circulação de ar frio em direção ao painel de exaustão no topo (`U24`).
 
 * **Centro de Gravidade:** Os equipamentos de maior massa (No-Break nas unidades `U02–U03` e servidores na metade inferior) garantem estabilidade mecânica à fixação em parede.
 
@@ -126,7 +126,7 @@ Todo o cabeamento metálico Cat6 U/UTP e enlaces ópticos seguem a norma **ANSI/
 | **`1213` a `1224`** | `CT12-PP01-P13` a `P24` | Ilha Central - Lado A (12 pontos) | Patch Panel 01 (Portas 13–24) | `SW-LAB-01` (`Gi1/0/13`–`24`) | `VLAN 10` (`USUARIOS`) |
 | **`1225` a `1236`** | `CT12-PP02-P01` a `P12` | Ilha Central - Lado B (12 pontos) | Patch Panel 02 (Portas 01–12) | `SW-LAB-02` (`Gi1/0/1`–`12`) | `VLAN 10` (`USUARIOS`) |
 | **`1237` a `1248`** | `CT12-PP02-P13` a `P24` | Bancada Parede Leste (12 pontos) | Patch Panel 02 (Portas 13–24) | `SW-LAB-02` (`Gi1/0/13`–`24`) | `VLAN 10` (`USUARIOS`) |
-| **`WF01`** | `CT12-PP03-P01` | Teto - Access Point Omada | Patch Panel 03 (Porta 01) | `SW-LAB-01` (`Gi1/0/48` PoE) | `VLAN 40` (`WIFI`) |
+| **`WF01`** | `CT12-PP03-P01` | Teto - Access Point | Patch Panel 03 (Porta 01) | `SW-LAB-01` (`Gi1/0/48` PoE) | `VLAN 40` (`WIFI`) |
 | **`GER-01`** | `CT12-PP03-P02` | Ponto Estação Admin (`PC-Admin`) | Patch Panel 03 (Porta 02) | `SW-LAB-02` (`Gi1/0/46`) | `VLAN 99` (`GERENCIA`) |
 | **`FW-WAN`** | `CT12-PP03-P03` | Interface Outside Firewall ASA | Patch Panel 03 (Porta 03) | `SW-LAB-02` (`Gi1/0/47`) | `VLAN 30` (`FIREWALL`) |
 | **`BB-DIST-15M`** | `CT12-PP03-P23/24` | Entreforro (Link 15m Rede Central) | Patch Panel 03 (Portas 23–24) | `SW-LAB-01/02` (`Gi1/1/1` Trunk) | `Trunk` (Todas VLANs) |
