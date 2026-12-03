@@ -157,18 +157,20 @@ O Superset utiliza controle de acesso baseado em papéis (**RBAC — Role-Based 
 3. Vá até a aba **Advanced → Security** e marque a opção **`Allow file uploads to database`**.
 4. Clique em **Finish** para salvar.
 
-#### Etapa B — Fazer Upload da Planilha `.xlsx` (Criando o Dataset)
-1. No menu superior, clique no botão **`+` (Create)** → **Data** → **Upload Excel file to database** (ou *Upload file to database*).
-2. Configure os campos:
-   * **Database:** Selecione `examples` (ou o banco destinado à turma).
-   * **Table Name:** Digite um nome sem espaços ou acentos para a tabela (ex: `dados_teste_005`).
-   * **File:** Clique em *Choose File* e selecione seu arquivo **`.xlsx`**.
-   * **Sheet Name:** Informe o nome da aba da planilha (deixe em branco para importar a primeira aba automaticamente).
-   * **Table Exists:** Escolha *Fail* (falhar se já existir), *Replace* (substituir) ou *Append* (acrescentar linhas).
-3. Clique em **Save**. O Superset converterá a planilha em uma tabela relacional e a registrará automaticamente na aba **Datasets**.
+#### Etapa B — Fazer Upload da Planilha `.csv` (Criando o Dataset)
+1. No menu superior, clique no botão **`+` (Create)** → **Data** → **Upload CSV to database** (ou *Upload file to database*).
+2. Configure os campos principais:
+  - **Database:** Selecione `examples`.
+  - **Schema:** Selecione **`main`** *(obrigatório no banco padrão SQLite para evitar erro de identificação da tabela)*.
+  - **Table Name:** Digite um nome em letras minúsculas, sem espaços ou acentos, para a tabela (ex: `pesquisa_reator_quimico`).
+  - **CSV File:** Clique em *Choose File* e selecione seu arquivo **`.csv`**.
+  - **Delimiter:** Mantenha `,` (vírgula) ou `;` (ponto e vírgula), conforme a formatação do seu arquivo.
+  - **Table Exists:** Escolha *Fail* (falhar se já existir), *Replace* (substituir) ou *Append* (acrescentar linhas).
+  - **Parse Dates *(Opcional)*:** Informe o nome da coluna de data (ex: `data_ensaio`) para que o Superset a reconheça automaticamente para gráficos temporais.
+3. Clique em **Save**. O Superset converterá o arquivo CSV em uma tabela relacional e a registrará automaticamente na aba **Datasets**.
 
 #### Etapa C — Criar um Gráfico (*Chart*) e Adicionar a um *Dashboard*
-1. Vá até a aba **Datasets** no menu superior e clique sobre o nome do dataset recém-criado (`dados_teste_005`). Isso abrirá a tela **Explore** (construtor visual de gráficos).
+1. Vá até a aba **Datasets** no menu superior e clique sobre o nome do dataset recém-criado (`pesquisa_reator_quimico`). Isso abrirá a tela **Explore** (construtor visual de gráficos).
 2. Na coluna central (**Chart Type**), clique em *View all charts* e escolha o tipo de visualização (ex: **Bar Chart**, **Line Chart** ou **Pie Chart**).
 3. Arraste ou selecione os campos na aba **Data**:
    * **X-Axis / Dimensions:** Escolha a coluna categórica ou temporal (ex: `Regiao` ou `Data`).

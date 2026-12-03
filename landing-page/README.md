@@ -8,7 +8,7 @@
 
 ## 1. O que é e para que serve?
 
-O **ProcessLab Analytics** é uma solução de inteligência de dados instalada diretamente na infraestrutura local da sua empresa para ajudar gestores e equipes a transformar planilhas dispersas e grandes volumes de informações operacionais em painéis visuais interativos, facilitando a tomada de decisões estratégicas com total privacidade.
+O **ProcessLab Analytics** é uma solução de exploração e visualização de dados instalada diretamente na infraestrutura local da sua empresa para ajudar gestores e equipes a transformar planilhas dispersas e grandes volumes de informações operacionais em painéis visuais interativos, facilitando a tomada de decisões estratégicas com total privacidade.
 
 **Principais benefícios para a empresa:**
 - **Decisões Rápidas Baseadas em Dados:** Centraliza informações de diferentes departamentos e arquivos em gráficos claros e filtros interativos, eliminando o trabalho manual repetitivo de cruzar planilhas estáticas e reduzindo erros de interpretação.
@@ -62,7 +62,9 @@ Antes de adquirir os equipamentos ou agendar a instalação local, você pode te
 2. **Simulação Prática (Importação de Dados e Criação de Gráfico):** Clique no botão **`+` (*Create* / Criar) → *Data* (Dados) → *Upload CSV to database* (Enviar arquivo CSV)** — ou acesse o menu ***Datasets* (Conjuntos de Dados)** — para importar uma planilha `.csv` diretamente do computador, escolher as métricas na tela visual de exploração e gerar um novo gráfico sem precisar programar.
 3. **Relatórios Gerenciais e Compartilhamento (*Charts* e *Dashboards*):** Acesse o menu ***Dashboards* (Painéis)** para incorporar o novo gráfico criado a um painel gerencial pronto para apresentação à diretoria e conferir o controle de permissões por perfil de usuário em ***Settings* (Configurações) → *List Users* (Listar Usuários)**.
 
-*(Nota: Este ambiente na nuvem utiliza dados fictícios apenas para demonstração e é reiniciado automaticamente a cada 4 horas).*
+*(Nota: Este ambiente na nuvem utiliza dados fictícios apenas para demonstração e é reiniciado automaticamente a cada 4 horas).*  
+
+[Vídeo de demonstração](https://youtu.be/TaxKkE2NRzg)
 
 ---
 
