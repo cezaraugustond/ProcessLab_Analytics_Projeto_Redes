@@ -1,0 +1,125 @@
+version: '3.8'
+
+x-superset-image: &superset-image
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: ufes-ct12/superset-custom:latest
+
+x-superset-volumes: &superset-volumes
+  - ./superset_config.py:/app/pythonpath/superset_config.py
+  - superset_home:/app/superset_home
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: superset_db
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-superset}
+      POSTGRES_USER: ${POSTGRES_USER:-superset}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-superset_secure_pass}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - superset_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-superset}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: superset_redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    networks:
+      - superset_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  superset:
+    <<: *superset-image
+    container_name: superset_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${SUPERSET_PORT:-8088}:8088"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes: *superset-volumes
+    networks:
+      - superset_net
+
+  superset-init:
+    <<: *superset-image
+    container_name: superset_init
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes: *superset-volumes
+    networks:
+      - superset_net
+    command: >
+      /bin/sh -c "
+      superset db upgrade &&
+      superset fab create-admin --username $${ADMIN_USERNAME:-admin} --firstname Admin --lastname UFES --email $${ADMIN_EMAIL:-admin@ufes.br} --password $${ADMIN_PASSWORD:-admin123} &&
+      superset load_examples &&
+      superset init
+      "
+
+  superset-worker:
+    <<: *superset-image
+    container_name: superset_worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes: *superset-volumes
+    networks:
+      - superset_net
+    command: ["celery", "--app=superset.tasks.celery_app:app", "worker", "--pool=prefork", "-O", "fair", "-c", "4"]
+
+  superset-worker-beat:
+    <<: *superset-image
+    container_name: superset_worker_beat
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes: *superset-volumes
+    networks:
+      - superset_net
+    command: ["celery", "--app=superset.tasks.celery_app:app", "beat"]
+
+volumes:
+  postgres_data:
+  redis_data:
+  superset_home:
+
+networks:
+  superset_net:
+    driver: bridge

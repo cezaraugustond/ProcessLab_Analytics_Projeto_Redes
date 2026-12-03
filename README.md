@@ -31,8 +31,8 @@ O objetivo deste projeto é transformar as exigências administrativas e as meta
 * [Projeto Lógico:](./docs/projeto_logico.md) Topologia da rede, plano de endereçamento IP, segmentação por VLANs, políticas de segurança e controle de acesso (Firewall/ACLs).
 * [Projeto Físico:](./docs/projeto_fisico.md) Planta baixa de infraestrutura e lançamento de cabos, layout de ocupação vertical do rack, dimensionamento de cabeamento Cat6 e plano de identificação/certificação.
 * [Lista Técnica de Materiais (BOM):](./docs/bom.md) Especificação técnica, quantitativo exato e orçamento estimado balizado por Atas de Registro de Preços (ARP) públicas.
-* **Manual de Instalação do Software Open Source:** Guia técnico de implantação e configuração do ambiente servidor para o **Superset**.
-* **Manual Inicial de Uso do Software:** Roteiro prático para conexão de fontes de dados, criação de gráficos e publicação de *dashboards* no **Superset**.
+* [Manual de Instalação do Software Open Source:](./iac/README.md) Guia técnico de implantação e configuração do ambiente servidor para o **Superset**.
+* [Manual Inicial de Uso do Software:](./iac/README.md) Roteiro prático para conexão de fontes de dados, criação de gráficos e publicação de *dashboards* no **Superset**.
 
 **O que NÃO está incluso no projeto (Fora de Escopo):**
 * Obras de alvenaria pesada ou reformas civis estruturais nos prédios (contemplando apenas adequação de eletrocalhas, eletrodutos e integração ao mobiliário);
