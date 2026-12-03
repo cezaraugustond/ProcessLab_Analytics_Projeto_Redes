@@ -1,8 +1,8 @@
 # 📘 Manual Executivo: ProcessLab Analytics
 
-> **Empresa Fornecedora:** Cézar Augusto Nascimento Dias 
-> **Categoria do Serviço:** Dados e BI 
-> **Modelo de Implantação:** Instalação Local (na infraestrutura do cliente) realizada pela nossa equipe
+> **Empresa Fornecedora:** Cézar Augusto Nascimento Dias  
+> **Categoria do Serviço:** Dados e BI  
+> **Modelo de Implantação:** Instalação Local (na infraestrutura do cliente) realizada pela nossa equipe  
 
 ---
 
@@ -19,7 +19,6 @@ O **ProcessLab Analytics** é uma solução de inteligência de dados instalada 
 
 ## 2. Como funciona a contratação e implantação local
 
-<!-- INSTRUÇÃO: Deixe claro que o sistema roda na infraestrutura física do cliente, mas quem faz todo o trabalho técnico de instalação é a empresa do aluno. -->
 
 Diferente de sistemas que dependem de mensalidades em nuvem, o **ProcessLab Analytics** é implantado **dentro da sua empresa**, garantindo velocidade máxima na rede interna:
 
@@ -35,21 +34,21 @@ Para que nossa equipe instale o **ProcessLab Analytics** e ele opere com rapidez
 
 ## 3. Lista de Compras: Equipamentos Necessários (Infraestrutura Local)
 
-Para que nossa equipe instale o **ProcessLab Analytics** e ele opere com alta disponibilidade e sem lentidão mesmo com dezenas de acessos simultâneos, sua empresa precisará disponibilizar a seguinte estrutura física local:
+Para que nossa equipe instale o **ProcessLab Analytics** e ele opere com alta disponibilidade e sem lentidão mesmo com vários acessos simultâneos, sua empresa precisará disponibilizar a seguinte estrutura física local:
 
 | Equipamento | Especificação Mínima (Para Cotação) | Obrigatório? | Para que serve na solução? |
 | :--- | :--- | :---: | :--- |
 | **02 Servidores de Rack 1U** | 2x Intel Xeon Silver, 64GB RAM ECC, 2x SSD NVMe 960GB em RAID 1 e fonte redundante | Sim | **Equipamentos principais** que hospedam a aplicação e o banco de dados separadamente, garantindo velocidade e redundância para todas as análises. |
-| **Switch Gerenciável L2/L3** | 48 portas Gigabit PoE+ (10/100/1000 Mbps) com 4 portas uplink SFP+ 10G, padrão Rack 19" 1U | Sim | Interliga os computadores dos usuários e os servidores na rede local em alta velocidade, permitindo segmentar e priorizar o tráfego de dados. |
+| **Switch Gerenciável L2/L3** | Mínimo de 24 portas Gigabit (10/100/1000 Mbps) com portas uplink SFP/SFP+ 10G, padrão Rack 19" 1U (com PoE+ caso utilize pontos Wi-Fi ou câmeras) | Sim | Interliga os computadores dos usuários e os servidores na rede local em alta velocidade, permitindo segmentar e priorizar o tráfego de dados. |
 | **Firewall Dedicado** | Appliance corporativo de segurança (Stateful Inspection / VPN / IPS) com interfaces Gigabit Ethernet, padrão Rack 19" 1U | Sim | Protege os servidores e as bases de dados internas contra invasões e acessos não autorizados. |
 | **Rack Fechado de Parede 19" — 24Us** | Estrutura metálica com porta frontal em vidro temperado com chave, laterais removíveis e kit de ventilação | Sim | Acomoda, organiza e protege fisicamente os servidores, switches, firewall e cabeamento em um ambiente ventilado e trancado. |
 | **Patch Panel Cat6 24 Portas (Rack 19" 1U)** | Padrão T568A/B com guia traseiro de cabos e porta-etiquetas frontal | Sim | Centraliza e identifica de forma organizada todos os cabos de rede que chegam das estações de trabalho até o rack. |
+| **Caixa de Cabo de Rede Cat6 U/UTP (305 metros) + Acessórios de Ponta** | Cabo 100% cobre sólido 23 AWG (metragem final a verificar conforme levantamento físico do ambiente), acompanhado de tomadas RJ-45 fêmea e patch cords de manobra | Sim | Realiza a interligação física estruturada entre o rack e os pontos de rede das estações de trabalho e servidores. |
 | **No-Break (UPS) Senoidal Online Dupla Conversão (Rack 2U)** | Potência 3.000 VA (3 kVA), fator de potência 0.9, banco de baterias interno com autonomia mínima de 30 min | Opcional (Recomendado) | Mantém os servidores e ativos de rede ligados durante quedas de energia, evitando perda de dados ou desligamentos bruscos. |
 | **Access Point Wi-Fi 6** | Ponto de acesso Dual-Band AX3000 de teto com alimentação via cabo de rede (PoE) | Opcional | Permite que gestores e equipes acessem os painéis do **ProcessLab Analytics** por notebooks e tablets sem depender de cabo. |
 | **Microcomputador Desktop Completo (Estação de Trabalho)** | Processador Intel Core i5/Ultra 5 (ou equivalente), 16GB RAM DDR5, SSD NVMe 512GB, Monitor 23,8" Full HD, teclado e mouse | Opcional | Terminais de acesso para os usuários finais (caso a empresa ainda não possua computadores para a equipe visualizar os painéis). |
 
-> **Resumo para o Setor de Compras:** Para colocar o **ProcessLab Analytics** em operação, o investimento obrigatório concentra-se no núcleo de processamento e conectividade (os **2 servidores de rack, switch gerenciável, firewall dedicado, rack 24U e patch panels**), sendo o **no-break**, o **Wi-Fi 6** e as **estações de trabalho** aquisições complementares caso a empresa ainda não possua essa estrutura instalada Caso a empresa já possua rede interna cabeada ou Wi-Fi funcionando com roteador e switch, o único investimento necessário em hardware será a aquisição de **2 servidores locais dedicado** (com memória ampla e disco SSD rápido).
-
+> **Resumo para o Setor de Compras:** Para colocar o **ProcessLab Analytics** em operação, o investimento obrigatório concentra-se no núcleo de processamento, segurança e cabeamento estruturado (os **2 servidores de rack, switch gerenciável de no mínimo 24 portas, firewall dedicado, rack 24U, patch panel e cabos Cat6** conforme metragem do local), sendo o **no-break**, o **Wi-Fi 6** e as **estações de trabalho** aquisições complementares caso a empresa ainda não possua essa estrutura instalada.
 
 ---
 
