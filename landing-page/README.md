@@ -30,10 +30,6 @@ Diferente de sistemas que dependem de mensalidades em nuvem, o **ProcessLab Anal
 
 ## 3. Lista de Compras: Equipamentos Necessários (Infraestrutura Local)
 
-Para que nossa equipe instale o **ProcessLab Analytics** e ele opere com rapidez mesmo quando vários usuários acessarem os painéis ao mesmo tempo, sua empresa precisará disponibilizar a seguinte estrutura física local:
-
-## 3. Lista de Compras: Equipamentos Necessários (Infraestrutura Local)
-
 Para que nossa equipe instale o **ProcessLab Analytics** e ele opere com alta disponibilidade e sem lentidão mesmo com vários acessos simultâneos, sua empresa precisará disponibilizar a seguinte estrutura física local:
 
 | Equipamento | Especificação Mínima (Para Cotação) | Obrigatório? | Para que serve na solução? |

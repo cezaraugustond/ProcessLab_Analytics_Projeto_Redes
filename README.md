@@ -4,7 +4,7 @@
 > **Departamento:** Departamento de Computação  
 > **Disciplina:** Laboratório de Redes de Computadores (Turma 2026.2)  
 > **Responsável técnico:** Cézar Augusto Nascimento Dias  
-> **Categoria do Serviço:** Análise de Dados  
+> **Categoria do Serviço:** Dados e BI
 ---
 
 Este repositório reúne a documentação completa de engenharia e implantação de infraestrutura de TI e redes corporativas/acadêmicas, desenvolvida a partir da interpretação técnica de um Termo de Referência (TR) até a entrega de uma plataforma funcional de visualização de dados em Software Livre (**Superset**).
