@@ -1,4 +1,4 @@
-# Infraestrutura como Código (IaC) e Manuais — Apache Superset
+# Infraestrutura como Código (IaC) e Manuais — Superset
 
 Este diretório reúne todos os arquivos declarativos de automação necessários para provisionar, configurar e validar a plataforma  **Superset** — tanto nos **servidores físicos em rack do Laboratório** (`Servidor-SUPERSET` e `Servidor-DATABASE`) quanto em uma instância **Amazon EC2 (AWS)** para testes e validação.
 
@@ -25,7 +25,7 @@ Este diretório reúne todos os arquivos declarativos de automação necessário
   * **Servidores Físicos (Lab CT12):** Arquitetura Xeon definida na [Processo Lógico](../docs/projeto_logico.md) (`Servidor-SUPERSET` + `Servidor-DATABASE`).
 * **Regras de Firewall / Security Group (AWS EC2):**
   * Liberar entrada TCP na porta **`22` (SSH)** para administração remota.
-  * Liberar entrada TCP na porta **`8088` (HTTP)** para acesso à interface web do Apache Superset (ou portas `80`/`443` caso utilize proxy reverso Nginx).
+  * Liberar entrada TCP na porta **`8088` (HTTP)** para acesso à interface web do Superset (ou portas `80`/`443` caso utilize proxy reverso Nginx).
 
 ---
 
@@ -115,7 +115,7 @@ O `Dockerfile` incluso nesta pasta automatiza a instalação das bibliotecas **`
 
 ### 3.1. Estrutura das Seções Principais (Menu Superior)
 
-A interface do Apache Superset é organizada em quatro pilares principais no menu superior:
+A interface do Superset é organizada em quatro pilares principais no menu superior:
 
 * **Dashboards (Painéis Interativos):** Telas executivas que agrupam diversos *Charts*, textos explicativos, abas e filtros dinâmicos sincronizados, permitindo que alunos e gestores explorem os dados visualmente sem precisar escrever código.
 * **Charts (Gráficos):** Biblioteca de visualizações individuais (gráficos de barras, linhas, pizza, mapas, tabelas dinâmicas, big numbers, etc.). Cada *Chart* é construído a partir de um único *Dataset* e pode ser reutilizado em múltiplos painéis.
