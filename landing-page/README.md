@@ -62,11 +62,11 @@ Antes de adquirir os equipamentos ou agendar a instalação local, você pode te
 * **Senha:** `aluno`
 
 ### Roteiro de Avaliação Rápida (3 minutos):
-1. **Painel Principal:** Ao entrar, observe [descrever o que o gestor vê primeiro, ex: o resumo visual de todos os equipamentos conectados e o status de funcionamento].
-2. **Simulação Prática:** Clique no menu **[Nome do Menu 1]** para visualizar [ex: como o sistema registra e exibe alertas de falha ou consumo].
-3. **Relatórios Gerenciais:** Acesse **[Nome do Menu 2]** para ver [ex: os gráficos prontos para apresentação à diretoria].
+1. **Painel Principal (*Dashboards*):** Ao entrar no **ProcessLab Analytics**, observe a tela inicial com os painéis executivos já publicados, onde o gestor visualiza indicadores consolidados, gráficos interativos e filtros dinâmicos que atualizam toda a análise em tempo real.
+2. **Simulação Prática (Importação de Dados e Criação de Gráfico):** Clique no botão **`+` (*Create* / Criar) → *Data* (Dados) → *Upload Excel file to database* (Enviar arquivo Excel)** — ou acesse o menu ***Datasets* (Conjuntos de Dados)** — para importar uma planilha `.xlsx` diretamente do computador, escolher as métricas na tela visual de exploração e gerar um novo gráfico sem precisar programar.
+3. **Relatórios Gerenciais e Compartilhamento (*Charts* e *Dashboards*):** Acesse o menu ***Dashboards* (Painéis)** para incorporar o novo gráfico criado a um painel gerencial pronto para apresentação à diretoria e conferir o controle de permissões por perfil de usuário em ***Settings* (Configurações) → *List Users* (Listar Usuários)**.
 
-*(Nota: Este ambiente na nuvem utiliza dados fictícios apenas para demonstração e é reiniciado automaticamente a cada [X] horas).*
+*(Nota: Este ambiente na nuvem utiliza dados fictícios apenas para demonstração e é reiniciado automaticamente a cada 4 horas).*
 
 ---
 
